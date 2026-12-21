@@ -5,19 +5,24 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Never Gonna Give You Up</title>
 <style>
-  body{margin:0;background:#111;color:#fff;font-family:sans-serif;display:flex;align-items:center;justify-content:center;min-height:100vh;text-align:center}
-  .box{padding:20px}
-  audio{width:90vw;max-width:380px;margin-top:16px}
-  button{padding:12px 20px;font-size:16px;border:0;border-radius:8px;background:#e11d48;color:#fff;cursor:pointer}
+  html,body{margin:0;padding:0;background:#000;width:100%;height:100%;overflow:hidden;display:flex;align-items:center;justify-content:center}
+  video{width:100vw;height:100vh;object-fit:contain;background:#000}
 </style>
 </head>
 <body>
-  <div class="box">
-    <h2>🎵 Never Gonna Give You Up</h2>
-    <p>Klik tombol untuk memutar.</p>
-    <button onclick="document.getElementById('aud').play()">▶ Play</button>
-    <br>
-    <audio id="aud" controls src="rickroll.mp3"></audio>
-  </div>
+  <video id="v" src="rickroll.mp4" autoplay playsinline preload="auto" loop></video>
+  <script>
+    const v = document.getElementById('v');
+    v.volume = 1;
+    function startMax(){
+      v.muted = false;
+      v.volume = 1;
+      const p = v.play();
+      if (p && p.catch) p.catch(()=>{});
+    }
+    window.addEventListener('load', startMax);
+    document.addEventListener('touchstart', startMax, { once: true });
+    document.addEventListener('click', startMax, { once: true });
+  </script>
 </body>
 </html>
