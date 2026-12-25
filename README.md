@@ -1,2 +1,2 @@
-# wa-rickroll-wen
+# WNR-COMMUNITY
 Static web page
